@@ -25,3 +25,6 @@ thead th{background:#f3f3ee}
 .principles{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:8px 0 40px}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.85rem}
 footer a{color:var(--muted);margin-right:12px}
+article table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sources{font-size:.85rem;color:var(--muted);margin:28px 0}.sources li{margin:4px 0;word-break:break-all}
+@media(max-width:600px){article{padding:18px}.hero h1{font-size:1.6rem}article h1{font-size:1.35rem}nav a{margin-left:10px;font-size:.88rem}}
