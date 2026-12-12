@@ -5,6 +5,62 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:모두의할인 마감일
 X-WR-TIMEZONE:Asia/Seoul
 BEGIN:VEVENT
+UID:scholarship-2027-1-20270107@moduhalin.com
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:[마감] 국가장학금 1차 신청
+URL:https://moduhalin.com/posts/scholarship-2027-1.html
+DESCRIPTION:https://moduhalin.com/posts/scholarship-2027-1.html
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:국가장학금 1차 신청 3일 전
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:school-entry-2027-20261231@moduhalin.com
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:[마감] 초등 입학연기·조기입학 신청
+URL:https://moduhalin.com/posts/school-entry-2027.html
+DESCRIPTION:https://moduhalin.com/posts/school-entry-2027.html
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:초등 입학연기·조기입학 신청 3일 전
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:health-checkup-2026-20261231@moduhalin.com
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:[마감] 국가건강검진 수검
+URL:https://moduhalin.com/posts/health-checkup-2026.html
+DESCRIPTION:https://moduhalin.com/posts/health-checkup-2026.html
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:국가건강검진 수검 3일 전
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hometown-donation-2026-20261231@moduhalin.com
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:[마감] 고향사랑기부 올해분
+URL:https://moduhalin.com/posts/hometown-donation-2026.html
+DESCRIPTION:https://moduhalin.com/posts/hometown-donation-2026.html
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:고향사랑기부 올해분 3일 전
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:energy-voucher-2026-20261231@moduhalin.com
 DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261231

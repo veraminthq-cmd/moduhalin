@@ -213,4 +213,4 @@ input[type=number]{font:inherit;font-size:1.05rem;padding:8px 10px;border:1px so
 .ics-links span{display:inline}
 .ics-links a+span+a{margin-left:6px;font-size:.85rem}
 .cat-feed{margin:18px 0 0;font-size:.93rem}
-@media (max-width:620px){.mine-in{grid-template-columns:1fr}.save{width:46px}.ics-links span{display:block}}
+@media (max-width:620px){.mine-in{grid-template-columns:1fr}.save{width:46px}.save-post{width:auto;white-space:nowrap}.ics-links span{display:block}}
