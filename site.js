@@ -44,9 +44,80 @@
     else if (n <= 7) { b.textContent += ' (D-' + n + ')'; b.classList.add('soon'); }
   });
 
+  // 글 본문: 마감이 지난 글에는 안내를 붙임 (위 배지 처리에서 past가 붙은 것만)
+  [].forEach.call(document.querySelectorAll('.post-meta .due.past'), function (b) {
+    var d = parse(b.dataset.due), meta = b.parentNode;
+    var p = document.createElement('p');
+    p.setAttribute('role', 'note');
+    p.style.cssText = 'border:2px solid currentColor;border-radius:6px;padding:10px 14px;font-weight:700';
+    p.textContent = '이 글에 적힌 마감일(' + d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일)이 지났습니다. 지금은 조건이 달라졌을 수 있으니 공식 안내를 확인하세요.';
+    meta.parentNode.insertBefore(p, meta.nextSibling);
+  });
+
+  // 보관함·관심 키워드 (이 기기의 localStorage에만 저장)
+  function load(k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } }
+  function keep(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  var saved = load('mh.saved'), kws = load('mh.kw');
+  function paintSave() {
+    [].forEach.call(document.querySelectorAll('.save'), function (b) {
+      var on = saved.indexOf(b.dataset.slug) >= 0;
+      b.setAttribute('aria-pressed', String(on));
+      if (b.classList.contains('save-post')) b.textContent = on ? '★ 보관함에 저장됨' : '☆ 보관함에 저장';
+      else b.textContent = on ? '★' : '☆';
+    });
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('.save');
+    if (!b) return;
+    var s = b.dataset.slug, i = saved.indexOf(s);
+    if (i >= 0) saved.splice(i, 1); else saved.unshift(s);
+    keep('mh.saved', saved); paintSave(); paintBox();
+  });
+  var box = document.getElementById('saved');
+  function paintBox() {
+    if (!box) return;
+    box.innerHTML = '';
+    saved.forEach(function (s) {
+      var src = document.querySelector('#rows .row[data-slug="' + s + '"]');
+      if (src) { var c = src.cloneNode(true); c.hidden = false; box.appendChild(c); }
+    });
+    box.hidden = !box.children.length;
+    document.getElementById('saved-empty').hidden = !!box.children.length;
+    paintSave();
+  }
+  paintSave();
+
   // 첫 화면 거르기·찾기
   var rows = document.getElementById('rows');
   if (!rows) return;
+  var last = '';
+  try { last = localStorage.getItem('mh.last') || ''; localStorage.setItem('mh.last', new Date().toISOString().slice(0, 10)); } catch (e) {}
+  [].forEach.call(rows.children, function (li, i) { li.dataset.i = i; });
+  function paintKw() {
+    [].forEach.call(document.querySelectorAll('.kw'), function (b) {
+      b.setAttribute('aria-pressed', String(kws.indexOf(b.dataset.kw) >= 0));
+    });
+    var list = [].slice.call(rows.children);
+    list.forEach(function (li) {
+      var hit = kws.length > 0 && li.dataset.kw.split(',').some(function (k) { return kws.indexOf(k) >= 0; });
+      li.classList.toggle('pick', hit);
+      var meta = li.querySelector('.row-meta'), nb = meta.querySelector('.new');
+      var isNew = hit && last && li.dataset.date > last;
+      if (isNew && !nb) { nb = document.createElement('span'); nb.className = 'new'; nb.textContent = '새 글'; meta.insertBefore(nb, meta.firstChild); }
+      if (!isNew && nb) nb.parentNode.removeChild(nb);
+    });
+    list.sort(function (a, b) {
+      return (b.classList.contains('pick') - a.classList.contains('pick')) || (a.dataset.i - b.dataset.i);
+    }).forEach(function (li) { rows.appendChild(li); });
+  }
+  [].forEach.call(document.querySelectorAll('.kw'), function (b) {
+    b.addEventListener('click', function () {
+      var i = kws.indexOf(b.dataset.kw);
+      if (i >= 0) kws.splice(i, 1); else kws.push(b.dataset.kw);
+      keep('mh.kw', kws); paintKw();
+    });
+  });
+  paintKw(); paintBox();
   var items = [].slice.call(rows.children);
   var chips = [].slice.call(document.querySelectorAll('.chip'));
   var q = document.getElementById('q');

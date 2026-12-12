@@ -188,3 +188,29 @@ input[type=number]{font:inherit;font-size:1.05rem;padding:8px 10px;border:1px so
   .row a{padding:13px 14px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* 보관함·관심 키워드·구독 */
+.row{display:flex;align-items:stretch}
+.row>a{flex:1;min-width:0}
+.save{flex:none;width:52px;border:0;border-left:1px solid var(--line);background:transparent;font-size:1.3rem;color:var(--muted);cursor:pointer}
+.save[aria-pressed="true"]{color:var(--sun)}
+.save:hover{background:var(--ground)}
+.save-post{width:auto;border:1px solid var(--line);border-radius:16px;font-size:.85rem;font-weight:700;padding:2px 12px;margin-left:auto;background:var(--paper)}
+.save-post[aria-pressed="true"]{border-color:var(--sun)}
+.row.pick{background:color-mix(in srgb,var(--mark) 22%,#fff)}
+.new{font-weight:800;color:#fff;background:var(--sun);padding:1px 6px;border-radius:4px}
+.mine{padding-bottom:36px}
+.mine-in{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;align-items:start}
+.mine h2{margin-bottom:10px}
+.mine h3{font-size:1.1rem;margin:4px 0 6px}
+.mine-empty{background:var(--paper);border:1px dashed var(--line);border-radius:var(--r);padding:16px 18px;color:var(--muted);margin:0}
+.mine-kw{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px}
+.mine-note{font-size:.86rem;color:var(--muted);margin:0 0 10px;line-height:1.55}
+.kws{display:flex;flex-wrap:wrap;gap:6px}
+.kw{font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--ground);color:var(--ink);padding:4px 11px;border-radius:16px;cursor:pointer}
+.kw[aria-pressed="true"]{background:var(--mark);border-color:#e3c24f;font-weight:700}
+.ics-links{margin:12px 0 0;font-size:.9rem;color:var(--muted)}
+.ics-links span{display:inline}
+.ics-links a+span+a{margin-left:6px;font-size:.85rem}
+.cat-feed{margin:18px 0 0;font-size:.93rem}
+@media (max-width:620px){.mine-in{grid-template-columns:1fr}.save{width:46px}.ics-links span{display:block}}
