@@ -1,0 +1,63 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//moduhalin.com//deadlines//KO
+CALSCALE:GREGORIAN
+X-WR-CALNAME:모두의할인 마감일
+X-WR-TIMEZONE:Asia/Seoul
+BEGIN:VEVENT
+UID:energy-voucher-2026-20261231@moduhalin.com
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:[마감] 에너지바우처 신청 마감
+URL:https://moduhalin.com/posts/energy-voucher-2026.html
+DESCRIPTION:https://moduhalin.com/posts/energy-voucher-2026.html
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:에너지바우처 신청 마감 3일 전
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dec31-deadlines-20261231@moduhalin.com
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:[마감] 건강검진·문화누리카드·마일리지
+URL:https://moduhalin.com/posts/dec31-deadlines.html
+DESCRIPTION:https://moduhalin.com/posts/dec31-deadlines.html
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:건강검진·문화누리카드·마일리지 3일 전
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:yearend-tax-20261231@moduhalin.com
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:[마감] 연말정산 연내 준비
+URL:https://moduhalin.com/posts/yearend-tax.html
+DESCRIPTION:https://moduhalin.com/posts/yearend-tax.html
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:연말정산 연내 준비 3일 전
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:car-tax-annual-2027-20270131@moduhalin.com
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:[마감] 자동차세 연납 신청
+URL:https://moduhalin.com/posts/car-tax-annual-2027.html
+DESCRIPTION:https://moduhalin.com/posts/car-tax-annual-2027.html
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:자동차세 연납 신청 3일 전
+END:VALARM
+END:VEVENT
+END:VCALENDAR
