@@ -47,10 +47,10 @@ DESCRIPTION:연말정산 연내 준비 3일 전
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:car-tax-annual-2027-20270131@moduhalin.com
+UID:car-tax-annual-2027-20270201@moduhalin.com
 DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20270131
-DTEND;VALUE=DATE:20270201
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
 SUMMARY:[마감] 자동차세 연납 신청
 URL:https://moduhalin.com/posts/car-tax-annual-2027.html
 DESCRIPTION:https://moduhalin.com/posts/car-tax-annual-2027.html
