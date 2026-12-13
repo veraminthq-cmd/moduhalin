@@ -103,6 +103,20 @@ DESCRIPTION:생리용품 바우처 신청 3일 전
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:asiana-mileage-merger-20261216@moduhalin.com
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:[마감] 아시아나 스타얼라이언스 혜택
+URL:https://moduhalin.com/posts/asiana-mileage-merger.html
+DESCRIPTION:https://moduhalin.com/posts/asiana-mileage-merger.html
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:아시아나 스타얼라이언스 혜택 3일 전
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:energy-voucher-2026-20261231@moduhalin.com
 DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261231
