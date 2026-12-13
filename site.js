@@ -87,6 +87,33 @@
   }
   paintSave();
 
+  // 글 공유: 기기의 공유창을 열고, 없거나 실패하면 주소 복사
+  [].forEach.call(document.querySelectorAll('.post-meta .save-post'), function (save) {
+    var link = document.querySelector('link[rel="canonical"]');
+    var url = link ? link.href : location.href.split('#')[0];
+    var label = '↗ 공유하기', timer;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'share-post'; b.textContent = label;
+    b.setAttribute('aria-live', 'polite');
+    function done() {
+      b.textContent = '✓ 주소를 복사했습니다';
+      clearTimeout(timer);
+      timer = setTimeout(function () { b.textContent = label; }, 2500);
+    }
+    function copy() {
+      function manual() { window.prompt('아래 주소를 복사해 보내 주세요.', url); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, manual);
+      else manual();
+    }
+    b.addEventListener('click', function () {
+      if (!navigator.share) { copy(); return; }
+      var h = document.querySelector('h1');
+      navigator.share({ title: h ? h.textContent : document.title, url: url })
+        .catch(function (e) { if (!e || e.name !== 'AbortError') copy(); });
+    });
+    save.parentNode.insertBefore(b, save.nextSibling);
+  });
+
   // 첫 화면 거르기·찾기
   var rows = document.getElementById('rows');
   if (!rows) return;
