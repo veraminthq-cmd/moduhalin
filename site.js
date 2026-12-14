@@ -8,32 +8,71 @@
   var W = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
   var ym = document.getElementById('il-ym');
   if (ym) {
-    ym.textContent = today.getFullYear() + '년 ' + (today.getMonth() + 1) + '월';
-    document.getElementById('il-d').textContent = today.getDate();
-    var w = document.getElementById('il-w');
-    w.textContent = W[today.getDay()];
-    var il = ym.parentNode;
+    var y = today.getFullYear(), m = today.getMonth() + 1, d = today.getDate(), wd = W[today.getDay()];
+    ym.textContent = y + '년 ' + m + '월';
+    document.getElementById('il-d').textContent = d;
+    document.getElementById('il-w').textContent = wd;
+    var sr = document.getElementById('il-sr');
+    if (sr) sr.textContent = '오늘은 ' + y + '년 ' + m + '월 ' + d + '일 ' + wd + '입니다.';
+    var il = document.getElementById('ilryeok');
     il.classList.toggle('sun', today.getDay() === 0);
     il.classList.toggle('sat', today.getDay() === 6);
   }
 
   // 마감 목록: 남은 날 표시, 지난 것은 숨김
-  var shown = 0;
-  [].forEach.call(document.querySelectorAll('.dl'), function (li) {
-    var n = left(li.dataset.due), f = li.dataset.from ? left(li.dataset.from) : null;
-    var tag = li.querySelector('.dl-d');
-    if (n < 0) { li.hidden = true; return; }
-    shown++;
-    if (f !== null && f > 0) { tag.textContent = f + '일 뒤 시작'; li.classList.add('later'); }
-    else if (n === 0) { tag.textContent = '오늘 마감'; li.classList.add('soon'); }
-    else { tag.textContent = 'D-' + n; if (n <= 7) li.classList.add('soon'); }
+  function dtag(dueS, fromS) {
+    var n = left(dueS), f = fromS ? left(fromS) : null;
+    if (n < 0) return null;
+    if (f !== null && f > 0) return { t: f + '일 뒤 시작', c: 'later' };
+    if (n === 0) return { t: '오늘 마감', c: 'soon' };
+    return { t: 'D-' + n, c: n <= 7 ? 'soon' : '' };
+  }
+  var firstDue = null;
+  [].forEach.call(document.querySelectorAll('.dlist'), function (list) {
+    var shown = 0;
+    [].forEach.call(list.querySelectorAll('.dl'), function (li) {
+      var r = dtag(li.dataset.due, li.dataset.from);
+      if (!r) { li.hidden = true; return; }
+      shown++;
+      li.querySelector('.dl-d').textContent = r.t;
+      if (r.c) li.classList.add(r.c);
+      if (!firstDue) firstDue = { li: li, r: r };
+    });
+    if (!shown) {
+      var p = document.createElement('p');
+      p.className = 'dl-none';
+      p.textContent = '지금 다가오는 마감이 없습니다. 위 게시판에서 필요한 글을 골라 보세요.';
+      list.replaceWith(p);
+    }
   });
-  var dlist = document.querySelector('.dlist');
-  if (dlist && !shown) {
-    var p = document.createElement('p');
-    p.className = 'dl-none';
-    p.textContent = '지금 다가오는 마감이 없습니다. 아래 분류에서 필요한 글을 골라 보세요.';
-    dlist.replaceWith(p);
+
+  // 일력 아래 표: 가장 가까운 마감(이 기기 날짜 기준으로 다시 고름)
+  var lead = document.getElementById('lead');
+  if (lead) {
+    var lw = lead.querySelector('.lt-when');
+    if (firstDue) {
+      var a = firstDue.li.querySelector('a');
+      lead.href = a.getAttribute('href');
+      lead.querySelector('.lt-what').textContent = a.querySelector('.dl-what').textContent;
+      lead.querySelector('.lt-day').textContent = a.querySelector('.dl-day').textContent + '까지';
+      lead.querySelector('.lt-d').textContent = firstDue.r.t;
+      lw.hidden = false;
+    } else {
+      lead.href = '#deadlines';
+      lead.querySelector('.lt-what').textContent = '지금 다가오는 마감이 없습니다';
+      lw.hidden = true;
+    }
+  }
+
+  // '지금 챙겨 볼 정보'(조회수 자료가 없을 때): 마감 지난 글은 빼고 5개만
+  var pick = document.getElementById('pick');
+  if (pick && pick.dataset.mode === 'edit') {
+    var k = 0;
+    [].forEach.call(pick.querySelectorAll('.pick-list > li'), function (li) {
+      var past = li.dataset.due && left(li.dataset.due) < 0;
+      li.hidden = past || k >= 5;
+      if (!li.hidden) k++;
+    });
   }
 
   // 글 목록·글 정보의 마감 배지
@@ -41,7 +80,7 @@
     var n = left(b.dataset.due);
     if (n < 0) { b.textContent = '마감 지남'; b.classList.add('past'); }
     else if (b.dataset.from && left(b.dataset.from) > 0) { /* 아직 시작 전: 날짜만 */ }
-    else if (n <= 7) { b.textContent += ' (D-' + n + ')'; b.classList.add('soon'); }
+    else if (n <= 7) { b.textContent += n === 0 ? ' (오늘까지)' : ' (D-' + n + ')'; b.classList.add('soon'); }
   });
 
   // 글 본문: 마감이 지난 글에는 안내를 붙임 (위 배지 처리에서 past가 붙은 것만)
@@ -118,7 +157,9 @@
   var rows = document.getElementById('rows');
   if (!rows) return;
   var last = '';
-  try { last = localStorage.getItem('mh.last') || ''; localStorage.setItem('mh.last', new Date().toISOString().slice(0, 10)); } catch (e) {}
+  // 방문일은 기기 시간 기준 (toISOString은 UTC라 한국 오전 9시 전에는 어제가 됨)
+  var ymd = today.getFullYear() + '-' + ('0' + (today.getMonth() + 1)).slice(-2) + '-' + ('0' + today.getDate()).slice(-2);
+  try { last = localStorage.getItem('mh.last') || ''; localStorage.setItem('mh.last', ymd); } catch (e) {}
   [].forEach.call(rows.children, function (li, i) { li.dataset.i = i; });
   function paintKw() {
     [].forEach.call(document.querySelectorAll('.kw'), function (b) {
@@ -141,7 +182,7 @@
     b.addEventListener('click', function () {
       var i = kws.indexOf(b.dataset.kw);
       if (i >= 0) kws.splice(i, 1); else kws.push(b.dataset.kw);
-      keep('mh.kw', kws); paintKw();
+      keep('mh.kw', kws); paintKw(); apply();
     });
   });
   paintKw(); paintBox();
@@ -165,7 +206,13 @@
     });
     count.textContent = n + '편';
     empty.hidden = n > 0;
+    // 아무것도 거르지 않았을 때는 첫 화면이 너무 길지 않게 앞 12편만 보여 주고 '모두 보기'를 둔다
+    var folded = !open && f === 'all' && !words.length && n > FOLD;
+    if (folded) [].slice.call(rows.children).forEach(function (li, i) { if (i >= FOLD) li.hidden = true; });
+    if (more) { more.hidden = !folded; more.textContent = '전체 글 ' + n + '편 모두 보기'; }
   }
+  var FOLD = 12, open = false, more = document.getElementById('more');
+  if (more) more.addEventListener('click', function () { open = true; apply(); });
   chips.forEach(function (c) {
     c.addEventListener('click', function () {
       f = c.dataset.f;
@@ -178,5 +225,6 @@
     document.getElementById('board-h').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   q.addEventListener('input', apply);
-  if (q.value) { apply(); document.getElementById('board-h').scrollIntoView({ block: 'start' }); }
+  apply();
+  if (q.value) { document.getElementById('board-h').scrollIntoView({ block: 'start' }); }
 })();
