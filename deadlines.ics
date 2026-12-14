@@ -121,13 +121,13 @@ UID:energy-voucher-2026-20261231@moduhalin.com
 DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
-SUMMARY:[마감] 에너지바우처 신청 마감
+SUMMARY:[마감] 에너지바우처 신청 마감(월말 2~3일 접수 중단, 미리 신청)
 URL:https://moduhalin.com/posts/energy-voucher-2026.html
 DESCRIPTION:https://moduhalin.com/posts/energy-voucher-2026.html
 BEGIN:VALARM
-TRIGGER:-P3D
+TRIGGER:-P10D
 ACTION:DISPLAY
-DESCRIPTION:에너지바우처 신청 마감 3일 전
+DESCRIPTION:에너지바우처 신청 마감(월말 2~3일 접수 중단, 미리 신청) 10일 전
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
